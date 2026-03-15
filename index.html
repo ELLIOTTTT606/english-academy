@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Academy - ARIA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f5f4;color:#1a1a1a;min-height:100vh}
+#app{max-width:740px;margin:0 auto;padding:1.5rem 1rem}
+.card{background:#fff;border:1px solid #e5e5e3;border-radius:12px;padding:1.25rem;margin-bottom:12px}
+h1{font-size:20px;font-weight:700;margin-bottom:4px}
+h3{font-size:15px;font-weight:600;margin-bottom:8px}
+.sub{font-size:13px;color:#6b6b6b;line-height:1.6;margin-bottom:12px}
+label{font-size:13px;color:#6b6b6b;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid #d1d1ce;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a1a;margin-bottom:10px}
+textarea{resize:none;margin:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #F55036;outline-offset:-1px}
+.btn{cursor:pointer;font-family:inherit;font-size:14px;border-radius:8px;padding:9px 18px;border:1px solid #d1d1ce;background:#fff;color:#1a1a1a}
+.btn:hover{background:#f5f5f4}.btn:active{transform:scale(.98)}
+.gr{background:#F55036;color:#fff;border-color:#F55036}.gr:hover{background:#d4402a}
+.sm{padding:6px 12px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pb{background:#e5e5e3;border-radius:20px;height:10px}
+.pf{height:10px;border-radius:20px;background:#F55036;transition:width .5s}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.st{background:#f5f5f4;border-radius:8px;padding:10px;text-align:center}
+.sv{font-size:22px;font-weight:700}.sl{font-size:11px;color:#6b6b6b;margin-top:2px}
+#msgs{background:#f5f5f4;border-radius:10px;min-height:300px;max-height:440px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:88%}
+.msg.u{align-self:flex-end;align-items:flex-end}.msg.a{align-self:flex-start}
+.bub{padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.u .bub{background:#F55036;color:#fff;border-bottom-right-radius:4px}
+.a .bub{background:#fff;border:1px solid #e5e5e3;border-bottom-left-radius:4px}
+.cb{background:#FEF3C7;border:1px solid #F59E0B;border-radius:8px;padding:8px 12px;font-size:13px;color:#78350F;white-space:pre-wrap;margin-top:4px}
+.eb{background:#FEE2E2;border:1px solid #FCA5A5;border-radius:8px;padding:10px 14px;font-size:13px;color:#991B1B;margin-top:8px;line-height:1.6}
+.lbl{font-size:11px;color:#9b9b9b;padding:0 4px}
+.sep{border:none;border-top:1px solid #e5e5e3;margin:10px 0}
+.tabs{display:flex;gap:4px;margin-bottom:10px}
+.tab{padding:7px 16px;font-size:13px;border-radius:8px;border:1px solid #e5e5e3;cursor:pointer;background:#fff;color:#6b6b6b;font-family:inherit}
+.tab.on{color:#1a1a1a;border-color:#9b9b9b;font-weight:600}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.vc{background:#f5f5f4;border:1px solid #e5e5e3;border-radius:8px;padding:10px;cursor:pointer}
+.vc:hover{border-color:#9b9b9b}.vc.used{background:#F0FDF4;border-color:#86EFAC}.vc.used .vw{color:#166534}.vc.open{border-color:#F55036}
+.vw{font-size:14px;font-weight:600;margin-bottom:2px}.vf{font-size:12px;color:#6b6b6b;font-style:italic}
+.vd{display:none;margin-top:8px;padding-top:8px;border-top:1px solid #e5e5e3;font-size:12px;color:#6b6b6b;line-height:1.5}
+.vc.open .vd{display:block}.vd em{color:#d4402a;font-style:normal;font-weight:600}
+.ub{display:inline-block;font-size:11px;background:#DCFCE7;color:#166534;border-radius:20px;padding:2px 8px;margin-top:5px}
+.re{border-left:3px solid #F59E0B;padding:8px 12px;margin-bottom:10px;background:#f5f5f4;border-radius:0 8px 8px 0}
+.tl{font-size:13px;line-height:1.7;padding:6px 0;border-bottom:1px solid #e5e5e3}
+.dot{width:6px;height:6px;border-radius:50%;background:#9b9b9b;display:inline-block;animation:bk 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bk{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.ir{display:flex;gap:8px;align-items:flex-end}
+#inp{flex:1;min-height:44px;max-height:100px}
+.sts{font-size:13px;color:#6b6b6b;min-height:20px;padding:4px 0}
+.saved{font-size:12px;color:#166534;background:#DCFCE7;border-radius:6px;padding:3px 10px;display:inline-block;margin-bottom:8px}
+</style></head><body><div id="app">
+<div id="sc" class="card">
+<h1>English Academy</h1>
+<p class="sub" style="margin-top:4px">Propulsé par Groq + Llama 3 (100% gratuit) — vocabulaire, corrections, transcript.</p>
+<div id="ksm"></div>
+<label>Groq API key (console.groq.com → API Keys)</label>
+<input type="password" id="ki" placeholder="gsk_..." autocomplete="off">
+<label>Difficulté vocabulaire</label>
+<select id="ds">
+<option value="A2">A2 — Élémentaire</option>
+<option value="B1">B1 — Intermédiaire</option>
+<option value="B2" selected>B2 — Upper-intermédiaire</option>
+<option value="C1">C1 — Avancé</option>
+<option value="C2">C2 — Maîtrise</option>
+</select>
+<div class="row"><button class="btn gr" onclick="startApp()">Démarrer</button><button class="btn sm" onclick="clearKey()" id="clrbtn" style="display:none">Changer de clé</button></div>
+<div id="errbox"></div></div>
+<div id="mn" style="display:none">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:600" id="ll">Level: B2</span><span style="font-size:12px;color:#6b6b6b">Target: C1+ (TOEFL)</span></div><div class="pb"><div class="pf" id="pf" style="width:55%"></div></div><div class="sg"><div class="st"><div class="sv" id="sw">0</div><div class="sl">words used</div></div><div class="st"><div class="sv" id="sm">0</div><div class="sl">messages</div></div><div class="st"><div class="sv" id="se">0</div><div class="sl">corrections</div></div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:13px;font-weight:600">Today's 10 words</span><span id="vc" style="font-size:12px;color:#6b6b6b">0/10</span></div><div class="vg" id="vg"></div></div>
+<div class="tabs"><button class="tab on" onclick="swTab('chat',this)">Chat</button><button class="tab" onclick="swTab('rep',this)">Corrections</button><button class="tab" onclick="swTab('tr',this)">Transcript</button></div>
+<div class="card" id="cp"><div id="msgs"></div><p class="sts" id="sts"></p><div id="apierr"></div><hr class="sep"><div class="ir"><button class="btn sm" id="mb" onclick="togMic()">&#127897; Parler</button><textarea id="inp" placeholder="Tape ou parle..." onkeydown="hk(event)" rows="2"></textarea><button class="btn gr sm" onclick="send()">Envoyer</button></div><div class="row" style="margin-top:8px;justify-content:space-between"><div class="row"><button class="btn sm" onclick="togSpeak()" id="spb">&#128266; Voix: on</button><button class="btn sm" onclick="saveAll()">&#128190; Sauver</button><button class="btn sm" onclick="loadAll()">&#128194; Charger</button></div><button class="btn sm" onclick="newDay()">Nouvelle session</button></div></div>
+<div class="card" id="rp" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Corrections</h3><button class="btn sm" onclick="dlRep()">Download .txt</button></div><p class="sub" id="re">Aucune correction pour l'instant.</p><div id="rl"></div></div>
+<div class="card" id="tp" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Transcript</h3><button class="btn sm" onclick="dlTr()">Download .txt</button></div><p class="sub" id="te">Aucun message pour l'instant.</p><div id="tl"></div></div>
+</div></div>
+<script>
+var ak="",df="B2",hs=[],spk=true,uw=new Set(),tm=0,rc=null,ir=false,cl="B2",cx=[],tr=[],tw=[];
+var LV=["A1","A2","B1","B2","C1","C2"],LP={A1:5,A2:20,B1:35,B2:55,C1:75,C2:95};
+var VB={
+A2:[{w:"therefore",f:"donc",e:"I was tired, <em>therefore</em> I went to bed."},{w:"however",f:"cependant",e:"I wanted to go. <em>However</em>, it was raining."},{w:"although",f:"bien que",e:"<em>Although</em> he studied hard, he failed."},{w:"suggest",f:"suggérer",e:"I <em>suggest</em> we take a different route."},{w:"improve",f:"améliorer",e:"She wants to <em>improve</em> her pronunciation."},{w:"consider",f:"considérer",e:"Have you <em>considered</em> moving abroad?"},{w:"explain",f:"expliquer",e:"Could you <em>explain</em> how this works?"},{w:"describe",f:"décrire",e:"Please <em>describe</em> what you saw."},{w:"develop",f:"développer",e:"We need to <em>develop</em> a new strategy."},{w:"achieve",f:"atteindre",e:"Hard work helps you <em>achieve</em> your goals."}],
+B1:[{w:"consequently",f:"par conséquent",e:"He missed the train; <em>consequently</em>, he was late."},{w:"furthermore",f:"de plus",e:"The plan is expensive; <em>furthermore</em>, it is risky."},{w:"elaborate",f:"développer / approfondir",e:"Could you <em>elaborate</em> on that point?"},{w:"perspective",f:"point de vue",e:"From my <em>perspective</em>, the policy needs reform."},{w:"significant",f:"significatif",e:"There was a <em>significant</em> drop in temperatures."},{w:"justify",f:"justifier",e:"How do you <em>justify</em> such high prices?"},{w:"demonstrate",f:"démontrer",e:"The results <em>demonstrate</em> the method works."},{w:"anticipate",f:"anticiper",e:"We did not <em>anticipate</em> this demand."},{w:"evaluate",f:"évaluer",e:"We must <em>evaluate</em> the risks."},{w:"comprehensive",f:"complet / exhaustif",e:"She wrote a <em>comprehensive</em> report."}],
+B2:[{w:"nevertheless",f:"néanmoins",e:"It was difficult; <em>nevertheless</em>, they succeeded."},{w:"contemplate",f:"envisager / méditer",e:"He began to <em>contemplate</em> a career change."},{w:"articulate",f:"exprimer clairement",e:"She could <em>articulate</em> her ideas with precision."},{w:"pragmatic",f:"pragmatique",e:"We need a <em>pragmatic</em> approach."},{w:"nuanced",f:"nuancé",e:"His analysis was <em>nuanced</em> and well-argued."},{w:"scrutinize",f:"scruter minutieusement",e:"The committee will <em>scrutinize</em> every detail."},{w:"endeavour",f:"s'efforcer",e:"We will <em>endeavour</em> to deliver on time."},{w:"proficiency",f:"compétence / maîtrise",e:"She reached <em>proficiency</em> in German after two years."},{w:"substantiate",f:"étayer / confirmer",e:"Can you <em>substantiate</em> that claim?"},{w:"discern",f:"discerner",e:"It was hard to <em>discern</em> any pattern."}],
+C1:[{w:"ubiquitous",f:"omniprésent",e:"Smartphones have become <em>ubiquitous</em>."},{w:"extrapolate",f:"extrapoler",e:"We can <em>extrapolate</em> future trends."},{w:"corroborate",f:"corroborer",e:"The witness helped <em>corroborate</em> the story."},{w:"paradigm",f:"paradigme",e:"This is a <em>paradigm</em> shift."},{w:"mitigate",f:"atténuer",e:"Measures were taken to <em>mitigate</em> the damage."},{w:"conjecture",f:"conjecture",e:"That is mere <em>conjecture</em> without proof."},{w:"juxtapose",f:"juxtaposer",e:"The author <em>juxtaposes</em> wealth and poverty."},{w:"proliferate",f:"proliférer",e:"Misinformation tends to <em>proliferate</em> online."},{w:"surreptitious",f:"furtif / subreptice",e:"He cast a <em>surreptitious</em> glance at her notes."},{w:"efficacious",f:"efficace (formel)",e:"The treatment proved <em>efficacious</em>."}],
+C2:[{w:"tendentious",f:"tendancieux",e:"The report had a <em>tendentious</em> tone."},{w:"perspicacious",f:"perspicace",e:"A <em>perspicacious</em> reader notices the irony."},{w:"recondite",f:"obscur / ésotérique",e:"His lecture was full of <em>recondite</em> references."},{w:"otiose",f:"inutile / oiseux",e:"That distinction seems <em>otiose</em> here."},{w:"sanguine",f:"optimiste / confiant",e:"She remained <em>sanguine</em> despite setbacks."},{w:"mellifluous",f:"mélodieux",e:"His <em>mellifluous</em> voice held the audience captive."},{w:"propitious",f:"propice",e:"This is a <em>propitious</em> moment to negotiate."},{w:"equivocate",f:"équivoquer",e:"Politicians often <em>equivocate</em> on difficult issues."},{w:"loquacious",f:"loquace / bavard",e:"My <em>loquacious</em> neighbour talks for hours."},{w:"pellucid",f:"limpide / très clair",e:"Her explanation was <em>pellucid</em> and elegant."}]
+};
+var TP={Economics:["The impact of inflation on middle-class families","Central bank digital currencies","Deglobalisation and reshoring"],Politics:["The future of European sovereignty","Populism in modern democracies","Electoral reform debates"],Geopolitics:["US-China tech rivalry","Energy as a geopolitical weapon","Africa as the next battleground"],Technology:["AI regulation: Europe vs the world","Autonomous weapons ethics","Quantum computing real-world impact"],Other:["Philosophy of sustainable development","How sports shape national identity","Urban mobility futures"]};
+(function(){var k=localStorage.getItem("aria_groq_key");if(k){document.getElementById("ki").value=k;document.getElementById("ksm").innerHTML='<span class="saved">&#10003; Clé sauvegardée</span>';document.getElementById("clrbtn").style.display="inline-block";}})();
+function clearKey(){localStorage.removeItem("aria_groq_key");document.getElementById("ki").value="";document.getElementById("ksm").innerHTML="";document.getElementById("clrbtn").style.display="none";}
+function showErr(m){document.getElementById("errbox").innerHTML='<div class="eb" style="margin-top:10px"><strong>Erreur:</strong> '+m+'</div>';}
+function showApiErr(m){document.getElementById("apierr").innerHTML='<div class="eb"><strong>Erreur API Groq:</strong> '+m+'</div>';}
+function clearApiErr(){document.getElementById("apierr").innerHTML="";}
+function bSys(ws,h){var tq=h<14?"What are you going to do today?":"What did you do today?";return "You are ARIA, an expert English tutor. Goal: help user reach TOEFL C1 (currently "+cl+").\nOPENING (first message only): Ask \""+tq+"\" then if no topic, propose: "+Object.keys(TP).join(", ")+" with 3 subjects each: "+JSON.stringify(TP)+"\nVOCABULARY: User must use these 10 words: ["+ws.join(", ")+"]. Celebrate each one used. Hint unused after a few exchanges.\nCORRECTIONS: After EVERY user message with errors, output EXACTLY:\n---CORRECTION---\nORIGINAL: [exact user text]\nCORRECTED: [corrected version]\nREASON: [brief explanation]\n---END---\nMax 2 per message. Omit entirely if no errors.\nLEVEL: Every 5 messages append ---LEVEL:XX--- (A1/A2/B1/B2/C1/C2).\nTONE: Warm, curious, never patronising. Push TOEFL academic language.";}
+function initV(){var p=VB[df]||VB.B2;tw=p.slice().sort(function(){return Math.random()-.5;}).slice(0,10);rnV();}
+function rnV(){var g=document.getElementById("vg");g.innerHTML="";tw.forEach(function(it,i){var d=document.createElement("div");d.className="vc"+(uw.has(it.w)?" used":"");d.id="v"+i;d.onclick=function(){this.classList.toggle("open");};d.innerHTML='<div class="vw">'+it.w+'</div><div class="vf">'+it.f+'</div><div class="vd">'+it.e+(uw.has(it.w)?'<br><span class="ub">utilisé</span>':"")+"</div>";g.appendChild(d);});document.getElementById("vc").textContent=uw.size+"/10";}
+function chW(t){var ch=false;tw.forEach(function(it){if(t.toLowerCase().indexOf(it.w.toLowerCase())>=0&&!uw.has(it.w)){uw.add(it.w);ch=true;}});if(ch){document.getElementById("sw").textContent=uw.size;rnV();updP();}}
+function updP(){var b=LP[cl]||55;document.getElementById("pf").style.width=Math.min(b+Math.min(Math.round(uw.size*2+tm*.3),20),99)+"%";}
+function startApp(){
+  document.getElementById("errbox").innerHTML="";
+  var k=document.getElementById("ki").value.trim();
+  if(!k){showErr("Entre ta clé Groq depuis console.groq.com → API Keys.");return;}
+  if(k.length<20){showErr("Clé trop courte, vérifie qu'elle est complète.");return;}
+  ak=k;
+  localStorage.setItem("aria_groq_key",k);
+  document.getElementById("ksm").innerHTML='<span class="saved">&#10003; Clé sauvegardée</span>';
+  document.getElementById("clrbtn").style.display="inline-block";
+  df=document.getElementById("ds").value;cl=df;
+  document.getElementById("sc").style.display="none";
+  document.getElementById("mn").style.display="block";
+  document.getElementById("ll").textContent="Level: "+cl;
+  initV();
+  hs=[{role:"system",content:bSys(tw.map(function(i){return i.w;}),new Date().getHours())}];
+  callA("Hello! Please start our English session.",true);
+}
+async function callA(ut,si){
+  clearApiErr();
+  if(!si){chW(ut);addM("u",ut,null);tm++;document.getElementById("sm").textContent=tm;updP();}
+  hs.push({role:"user",content:ut});
+  shTy();
+  document.getElementById("sts").innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+  try{
+    var res=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+ak},
+      body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:hs,temperature:0.85,max_tokens:1024})
+    });
+    var data=await res.json();
+    if(!res.ok||data.error){
+      var em=data.error?data.error.message:"HTTP "+res.status;
+      if(res.status===401)em=" Clé invalide. Vérifie sur console.groq.com.";
+      if(res.status===429)em=" Quota dépassé. Attends quelques secondes.";
+      rmTy();showApiErr(em);document.getElementById("sts").textContent="";return;
+    }
+    var raw=data.choices[0].message.content;
+    hs.push({role:"assistant",content:raw});
+    var lm=raw.match(/---LEVEL:(\w+)---/);
+    if(lm&&LV.indexOf(lm[1])>=0){cl=lm[1];document.getElementById("ll").textContent="Level: "+cl;updP();}
+    raw=raw.replace(/---LEVEL:\w+---/g,"").trim();
+    var mt=raw,ct=null;
+    var cm=raw.match(/---CORRECTION---([\s\S]*?)---END---/);
+    if(cm){ct=cm[1].trim();mt=raw.replace(/---CORRECTION---[\s\S]*?---END---/g,"").trim();var om=ct.match(/ORIGINAL:\s*(.+)/i),fm=ct.match(/CORRECTED:\s*(.+)/i),wm=ct.match(/REASON:\s*(.+)/i);if(om&&fm){var e={time:new Date().toLocaleTimeString(),original:om[1].trim(),corrected:fm[1].trim(),reason:wm?wm[1].trim():""};cx.push(e);document.getElementById("se").textContent=cx.length;addRE(e);}}
+    rmTy();addM("a",mt,ct);document.getElementById("sts").textContent="";
+  }catch(err){rmTy();showApiErr("Erreur réseau: "+err.message);document.getElementById("sts").textContent="";}
+}
+function addM(role,main,corr){var ms=document.getElementById("msgs");var dv=document.createElement("div");dv.className="msg "+role;var lb=document.createElement("span");lb.className="lbl";lb.textContent=role==="u"?"vous":"ARIA";var bb=document.createElement("div");bb.className="bub";bb.textContent=main;dv.appendChild(lb);dv.appendChild(bb);if(corr){var cb=document.createElement("div");cb.className="cb";cb.textContent=corr;dv.appendChild(cb);}ms.appendChild(dv);ms.scrollTop=ms.scrollHeight;var ts=new Date().toLocaleTimeString();tr.push({role:role,text:main,correction:corr||null,time:ts});updT();if(role==="a"&&spk)spkT(main);}
+function addRE(e){document.getElementById("re").style.display="none";var d=document.createElement("div");d.className="re";d.innerHTML='<div style="font-size:13px;color:#6b6b6b;margin-bottom:3px">You said: &quot;'+e.original+'&quot;</div><div style="font-size:14px;font-weight:600">Better: &quot;'+e.corrected+'&quot;</div>'+(e.reason?'<div style="font-size:12px;color:#9b9b9b;margin-top:3px">'+e.reason+'</div>':"");document.getElementById("rl").appendChild(d);}
+function updT(){var l=document.getElementById("tl");if(!tr.length)return;document.getElementById("te").style.display="none";l.innerHTML="";tr.forEach(function(m){if(m.role==="u"||m.role==="a"){var d=document.createElement("div");d.className="tl";d.innerHTML="<strong>"+(m.role==="u"?"Vous":"ARIA")+"</strong> <span style='font-size:11px;color:#9b9b9b'>"+m.time+"</span><br><span style='font-size:14px'>"+m.text+"</span>"+(m.correction?"<br><span style='font-size:12px;color:#78350F'>[correction: "+m.correction+"]</span>":"");l.appendChild(d);}});}
+function swTab(t,el){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});el.classList.add("on");document.getElementById("cp").style.display=t==="chat"?"block":"none";document.getElementById("rp").style.display=t==="rep"?"block":"none";document.getElementById("tp").style.display=t==="tr"?"block":"none";}
+function send(){var i=document.getElementById("inp");var t=i.value.trim();if(!t||!ak)return;i.value="";callA(t,false);}
+function hk(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}
+function shTy(){var m=document.getElementById("msgs");var d=document.createElement("div");d.className="msg a";d.id="ty";d.innerHTML='<div class="bub"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';m.appendChild(d);m.scrollTop=m.scrollHeight;}
+function rmTy(){var t=document.getElementById("ty");if(t)t.remove();}
+function spkT(t){if(!window.speechSynthesis||!spk)return;var u=new SpeechSynthesisUtterance(t.replace(/\n/g," "));u.lang="en-US";u.rate=0.95;var vs=speechSynthesis.getVoices();var en=vs.find(function(v){return v.lang.startsWith("en")&&v.name.includes("Google");})||vs.find(function(v){return v.lang.startsWith("en");});if(en)u.voice=en;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function togSpeak(){spk=!spk;document.getElementById("spb").textContent="&#128266; Voix: "+(spk?"on":"off");if(!spk)speechSynthesis.cancel();}
+function togMic(){if(!("webkitSpeechRecognition"in window)&&!("SpeechRecognition"in window)){alert("Utilise Chrome pour le micro.");return;}if(ir){rc.stop();return;}var SR=window.SpeechRecognition||window.webkitSpeechRecognition;rc=new SR();rc.lang="en-US";rc.interimResults=false;rc.onstart=function(){ir=true;document.getElementById("mb").textContent="&#128308; Stop";};rc.onresult=function(e){document.getElementById("inp").value=e.results[0][0].transcript;send();};rc.onend=function(){ir=false;document.getElementById("mb").textContent="&#127897; Parler";};rc.start();}
+function saveAll(){localStorage.setItem("aria_sess",JSON.stringify({hs:hs,tr:tr,cx:cx,uw:[...uw],tm:tm,cl:cl,tw:tw,df:df}));document.getElementById("sts").textContent="Sauvegardé.";setTimeout(function(){document.getElementById("sts").textContent="";},1500);}
+function loadAll(){var raw=localStorage.getItem("aria_sess");if(!raw){document.getElementById("sts").textContent="Aucune sauvegarde.";return;}var d=JSON.parse(raw);hs=d.hs||[];tr=d.tr||[];cx=d.cx||[];uw=new Set(d.uw||[]);tm=d.tm||0;cl=d.cl||"B2";tw=d.tw||[];df=d.df||"B2";document.getElementById("sm").textContent=tm;document.getElementById("sw").textContent=uw.size;document.getElementById("se").textContent=cx.length;document.getElementById("ll").textContent="Level: "+cl;document.getElementById("msgs").innerHTML="";document.getElementById("rl").innerHTML="";tr.forEach(function(m){if(m.role==="u"||m.role==="a")addM(m.role,m.text,m.correction);});cx.forEach(addRE);rnV();updP();document.getElementById("sts").textContent="Chargé.";setTimeout(function(){document.getElementById("sts").textContent="";},1500);}
+function newDay(){if(!confirm("Nouvelle session? Sauvegarde d'abord si besoin."))return;hs=[];tr=[];cx=[];uw=new Set();tm=0;document.getElementById("msgs").innerHTML="";document.getElementById("rl").innerHTML="";document.getElementById("tl").innerHTML="";document.getElementById("sm").textContent=0;document.getElementById("sw").textContent=0;document.getElementById("se").textContent=0;document.getElementById("re").style.display="block";document.getElementById("te").style.display="block";initV();hs=[{role:"system",content:bSys(tw.map(function(i){return i.w;}),new Date().getHours())}];callA("Hello! Please start our English session.",true);}
+function dlRep(){var t="CORRECTIONS — "+new Date().toLocaleDateString()+"\n"+"=".repeat(40)+"\n\n";if(!cx.length)t+="Aucune correction.";else cx.forEach(function(e,i){t+=(i+1)+". ["+e.time+"]\n   Said: \""+e.original+"\"\n   Better: \""+e.corrected+"\"\n   Why: "+e.reason+"\n\n";});dlF("corrections.txt",t);}
+function dlTr(){var t="TRANSCRIPT — "+new Date().toLocaleDateString()+"\n"+"=".repeat(40)+"\n\n";tr.forEach(function(m){if(m.role==="u"||m.role==="a"){t+="["+m.time+"] "+(m.role==="u"?"VOUS":"ARIA")+": "+m.text+"\n";if(m.correction)t+="   [CORRECTION] "+m.correction+"\n";t+="\n";}});dlF("transcript.txt",t);}
+function dlF(n,t){var a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(t);a.download=n;a.click();}
+window.speechSynthesis&&(window.speechSynthesis.onvoiceschanged=function(){});
+</script>
+</body></html>
